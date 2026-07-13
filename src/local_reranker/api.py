@@ -11,7 +11,12 @@ from fastapi import FastAPI, HTTPException, Depends, Request
 from .models import RerankRequest, RerankResponse
 from .reranker import Reranker as RerankerProtocol
 from .reranker_pytorch import Reranker as PyTorchReranker
-from .reranker_mlx import Reranker as MLXReranker
+
+try:
+    from .reranker_mlx import Reranker as MLXReranker
+except ImportError:
+    MLXReranker = None
+
 from .config import Settings, get_effective_model_name
 
 # --- Logging Setup ---
